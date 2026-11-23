@@ -5,7 +5,7 @@
     <project_license>GPL-3.0-or-later</project_license>
     <name>FlashDraws</name>
     <summary>Ferramenta para desenhos gestuais</summary>
-    <url type="homepage">https://github.com/luankaike-code/jh-tcc</url>
+    <url type="homepage">https://github.com/luankaike-code/flashdraws</url>
 
     <description>
         <p>
@@ -22,15 +22,15 @@
     <screenshots>
         <screenshot type="default">
             <caption>Tela principal</caption>
-            <image>https://github.com/luankaike-code/jh-tcc/blob/main/assets/screenshot_home.png?raw=true</image>
+            <image>https://github.com/luankaike-code/flashdraws/blob/main/assets/screenshot_home.png?raw=true</image>
         </screenshot>
         <screenshot>
             <caption>Tela de sessão não iniciada</caption>
-            <image>https://github.com/luankaike-code/jh-tcc/blob/main/assets/screenshot_session_no_started.png?raw=true</image>
+            <image>https://github.com/luankaike-code/flashdraws/blob/main/assets/screenshot_session_no_started.png?raw=true</image>
         </screenshot>
         <screenshot>
             <caption>Tela de sessão iniciada</caption>
-            <image>https://github.com/luankaike-code/jh-tcc/blob/main/assets/screenshot_session_started.png?raw=true</image>
+            <image>https://github.com/luankaike-code/flashdraws/blob/main/assets/screenshot_session_started.png?raw=true</image>
         </screenshot>
     </screenshots>
 

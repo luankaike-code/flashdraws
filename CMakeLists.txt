@@ -138,7 +138,7 @@ set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Ferramenta para facilitar a prática de d
 set(CPACK_PACKAGE_DESCRIPTION "Ferramenta para facilitar a prática de desenhos gestuais")
 set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE.md")
 set(CPACK_PACKAGE_CONTACT "luankaikemacksantos@gmail.com")
-set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/luankaike-code/jh-tcc")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/luankaike-code/flashdraws")
 set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
 
 install(
