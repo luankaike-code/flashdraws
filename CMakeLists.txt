@@ -126,6 +126,12 @@ install(TARGETS appflashdraws
 
 ## RELEASE CONFIGURATION
 
+if(WIN32)
+    set(APP_INSTALL_DATADIR ".")
+elseif(UNIX AND NOT APPLE)
+    set(APP_INSTALL_DATADIR "${CMAKE_INSTALL_DATADIR}/doc/flashdraws")
+endif()
+
 set(CPACK_PACKAGE_NAME "FlashDraws")
 set(CPACK_PACKAGE_VENDOR "luankaike-code")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Ferramenta para facilitar a prática de desenhos gestuais")
@@ -143,7 +149,7 @@ install(
         "assets/screenshot_session_started.png.license"
         "assets/screenshot_session_no_started.png"
         "assets/screenshot_session_no_started.png.license"
-    DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/flashdraws/assets/"
+    DESTINATION "${APP_INSTALL_DATADIR}/assets/"
     PERMISSIONS
         OWNER_READ OWNER_WRITE
         GROUP_READ WORLD_READ
@@ -151,7 +157,7 @@ install(
 )
 
 install(FILES "README.md"
-    DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/flashdraws/"
+    DESTINATION "${APP_INSTALL_DATADIR}"
     PERMISSIONS
         OWNER_READ OWNER_WRITE
         GROUP_READ WORLD_READ
@@ -159,7 +165,7 @@ install(FILES "README.md"
 )
 
 install(FILES "LICENSE.md"
-    DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/flashdraws/copyright"
+    DESTINATION "${APP_INSTALL_DATADIR}/copyright"
     PERMISSIONS
         OWNER_READ OWNER_WRITE
         GROUP_READ WORLD_READ
