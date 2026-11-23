@@ -186,8 +186,8 @@ if(WIN32)
     ")
 
     set(CPACK_NSIS_CREATE_ICONS_EXTRA "
-        CreateShortCut '$DESKTOP\\\\FlashDraws.lnk' '$INSTDIR\\\\appflashdraws.exe'
-        CreateShortCut '$SMSTARTUP\\\\FlashDraws.lnk' '$INSTDIR\\\\appflashdraws.exe'
+        CreateShortCut '$DESKTOP\\\\FlashDraws.lnk' '$INSTDIR\\\\bin\\\\appflashdraws.exe'
+        CreateShortCut '$SMSTARTUP\\\\FlashDraws.lnk' '$INSTDIR\\\\bin\\\\appflashdraws.exe'
     ")
 
     set(CPACK_NSIS_DELETE_ICONS_EXTRA "
