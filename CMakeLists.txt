@@ -149,6 +149,7 @@ set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE.md")
 set(CPACK_PACKAGE_CONTACT "luankaikemacksantos@gmail.com")
 set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/luankaike-code/flashdraws")
 set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+set(APP_OUTPUT_DIR "${CMAKE_INSTALL_PREFIX}" )
 
 install(
     FILES
@@ -182,8 +183,24 @@ install(FILES "LICENSE.md"
 )
 
 if(WIN32)
-    set(CPACK_NSIS_DISPLAY_NAME "FlashDraws")
-    set(CPACK_NSIS_PACKAGE_NAME "FlashDraws")
+    set(APP_NAME "FlashDraws")
+    set(APP_VERSION "${PROJECT_VERSION}")
+    set(APP_PUBLISHER "luankaike-code")
+    set(APP_URL "https://github.com/luankaike-code/flashdraws")
+    set(APP_EXE_NAME "appflashdraws.exe")
+    set(APP_EXE_REL_PATH "bin/appflashdraws.exe")
+    set(APP_ID_GUID "864FBCDE-5315-4A5D-979C-5F736A4284E1")
+    set(APP_ICO_FILE "${CMAKE_CURRENT_SOURCE_DIR}/assets/flashdraws.ico")
+    set(APP_STAGING_DIR "${CMAKE_INSTALL_PREFIX}")
+
+    file(TO_NATIVE_PATH "${CMAKE_INSTALL_PREFIX}" APP_STAGING_DIR)
+    file(TO_NATIVE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/assets/flashdraws.ico" APP_ICO_FILE)
+
+    configure_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/config/flashdraws.iss.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/flashdraws.iss"
+        @ONLY
+    )
 
     # GET ALL DEPENDENCIES
     install(CODE "
@@ -198,16 +215,6 @@ if(WIN32)
                     \"\${EXE_PATH}\"
             RESULT_VARIABLE deploy_result
         )
-    ")
-
-    set(CPACK_NSIS_CREATE_ICONS_EXTRA "
-        CreateShortCut '$DESKTOP\\\\FlashDraws.lnk' '$INSTDIR\\\\bin\\\\appflashdraws.exe'
-        CreateShortCut '$SMSTARTUP\\\\FlashDraws.lnk' '$INSTDIR\\\\bin\\\\appflashdraws.exe'
-    ")
-
-    set(CPACK_NSIS_DELETE_ICONS_EXTRA "
-        Delete '$DESKTOP\\\\FlashDraws.lnk'
-        Delete '$SMSTARTUP\\\\FlashDraws.lnk'
     ")
 elseif(UNIX AND NOT APPLE)
     install(TARGETS appflashdraws
