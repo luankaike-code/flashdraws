@@ -14,6 +14,12 @@ find_package(Qt6 REQUIRED COMPONENTS
     Widgets
 )
 
+if(WIN32)
+    set(CMAKE_INSTALL_PREFIX "${CMAKE_CURRENT_SOURCE_DIR}/dist/windows")
+elseif(UNIX AND NOT APPLE)
+    set(CMAKE_INSTALL_PREFIX "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux")
+endif()
+
 qt_standard_project_setup(REQUIRES 6.5)
 
 qt_add_executable(appflashdraws
