@@ -15,6 +15,7 @@ find_package(Qt6 REQUIRED COMPONENTS
 )
 
 if(WIN32)
+    find_program(WINDEPLOYQT_EXECUTABLE NAMES windeployqt)
     set(CMAKE_INSTALL_PREFIX "${CMAKE_CURRENT_SOURCE_DIR}/dist/windows")
 elseif(UNIX AND NOT APPLE)
     set(CMAKE_INSTALL_PREFIX "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux")
