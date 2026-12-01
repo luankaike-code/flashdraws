@@ -186,10 +186,6 @@ install(FILES "LICENSE.md"
 )
 
 if(WIN32)
-    set(APP_NAME "FlashDraws")
-    set(APP_VERSION "${PROJECT_VERSION}")
-    set(APP_PUBLISHER "luankaike-code")
-    set(APP_URL "https://github.com/luankaike-code/flashdraws")
     set(APP_EXE_NAME "appflashdraws.exe")
     set(APP_EXE_REL_PATH "bin/appflashdraws.exe")
     set(APP_ID_GUID "864FBCDE-5315-4A5D-979C-5F736A4284E1")

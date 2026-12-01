@@ -1,23 +1,23 @@
 [Setup]
 AppId={{@APP_ID_GUID@}}
-AppName=@APP_NAME@
-AppVersion=@APP_VERSION@
-AppVerName=@APP_NAME@ @APP_VERSION@
-AppPublisher=@APP_PUBLISHER@
-AppPublisherURL=@APP_URL@
-AppSupportURL=@APP_URL@
-AppUpdatesURL=@APP_URL@
+AppName=@CPACK_PACKAGE_NAME@
+AppVersion=@PROJECT_VERSION@
+AppVerName=@CPACK_PACKAGE_NAME@ @PROJECT_VERSION@
+AppPublisher=@CPACK_PACKAGE_VENDOR@
+AppPublisherURL=@CPACK_PACKAGE_HOMEPAGE_URL@
+AppSupportURL=@CPACK_PACKAGE_HOMEPAGE_URL@
+AppUpdatesURL=@CPACK_PACKAGE_HOMEPAGE_URL@
 
 OutputDir=@APP_OUTPUT_DIR@
-OutputBaseFilename=@APP_NAME@-@APP_VERSION@-Setup
+OutputBaseFilename=@CPACK_PACKAGE_NAME@-@PROJECT_VERSION@-Setup
 
-DefaultDirName={autopf}\@APP_NAME@
-DefaultGroupName=@APP_NAME@
+DefaultDirName={autopf}\@CPACK_PACKAGE_NAME@
+DefaultGroupName=@CPACK_PACKAGE_NAME@
 DisableProgramGroupPage=yes
 
 SetupIconFile=@APP_ICO_FILE@
 UninstallDisplayIcon={app}\@APP_EXE_REL_PATH@
-UninstallDisplayName=@APP_NAME@
+UninstallDisplayName=@CPACK_PACKAGE_NAME@
 WizardStyle=modern
 
 Compression=lzma2/ultra64
@@ -40,8 +40,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "@APP_STAGING_DIR@\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\@APP_NAME@"; Filename: "{app}\@APP_EXE_REL_PATH@"; WorkingDir: "{app}"
-Name: "{autodesktop}\@APP_NAME@"; Filename: "{app}\@APP_EXE_REL_PATH@"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autoprograms}\@CPACK_PACKAGE_NAME@"; Filename: "{app}\@APP_EXE_REL_PATH@"; WorkingDir: "{app}"
+Name: "{autodesktop}\@CPACK_PACKAGE_NAME@"; Filename: "{app}\@APP_EXE_REL_PATH@"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\@APP_EXE_REL_PATH@"; Description: "{cm:LaunchProgram,{#StringChange('@APP_NAME@', '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\@APP_EXE_REL_PATH@"; Description: "{cm:LaunchProgram,{#StringChange('@CPACK_PACKAGE_NAME@', '&', '&&')}}"; Flags: nowait postinstall skipifsilent
