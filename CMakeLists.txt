@@ -141,6 +141,10 @@ elseif(UNIX AND NOT APPLE)
     set(APP_INSTALL_DATADIR "${CMAKE_INSTALL_DATADIR}/doc/flashdraws")
 endif()
 
+string(TIMESTAMP APP_RELEASE_DATE "%Y-%m-%d")
+set(APP_OUTPUT_DIR "${CMAKE_INSTALL_PREFIX}" )
+set(APP_OUTPUT_CONFIG_DIR "${APP_OUTPUT_DIR}/config")
+
 set(CPACK_PACKAGE_NAME "FlashDraws")
 set(CPACK_PACKAGE_VENDOR "luankaike-code")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Ferramenta para facilitar a prática de desenhos gestuais")
@@ -149,7 +153,6 @@ set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE.md")
 set(CPACK_PACKAGE_CONTACT "luankaikemacksantos@gmail.com")
 set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/luankaike-code/flashdraws")
 set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
-set(APP_OUTPUT_DIR "${CMAKE_INSTALL_PREFIX}" )
 
 install(
     FILES
@@ -217,6 +220,8 @@ if(WIN32)
         )
     ")
 elseif(UNIX AND NOT APPLE)
+    set(CPACK_PACKAGE_DIRECTORY "${APP_OUTPUT_DIR}")
+
     install(TARGETS appflashdraws
         BUNDLE DESTINATION .
         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
@@ -224,14 +229,6 @@ elseif(UNIX AND NOT APPLE)
         PERMISSIONS
             OWNER_READ OWNER_WRITE OWNER_EXECUTE
             GROUP_READ GROUP_EXECUTE
-            WORLD_READ WORLD_EXECUTE
-    )
-
-    install(FILES "config/io.github.luankaikecode.flashdraws.desktop"
-        DESTINATION share/applications
-        PERMISSIONS
-            OWNER_READ OWNER_WRITE
-            GROUP_READ WORLD_READ
             WORLD_READ WORLD_EXECUTE
     )
 
@@ -243,10 +240,29 @@ elseif(UNIX AND NOT APPLE)
                 WORLD_READ WORLD_EXECUTE
     )
 
-    install(FILES "config/io.github.luankaikecode.flashdraws.metainfo.xml"
+    configure_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/config/io.github.luankaikecode.flashdraws.metainfo.xml.in"
+        "${APP_OUTPUT_CONFIG_DIR}/io.github.luankaikecode.flashdraws.metainfo.xml"
+        @ONLY
+    )
+
+    configure_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/config/io.github.luankaikecode.flashdraws.desktop.in"
+        "${APP_OUTPUT_CONFIG_DIR}/io.github.luankaikecode.flashdraws.desktop"
+        @ONLY
+    )
+
+    install(FILES "${APP_OUTPUT_CONFIG_DIR}/io.github.luankaikecode.flashdraws.metainfo.xml"
         DESTINATION "${CMAKE_INSTALL_DATADIR}/metainfo"
     )
 
+    install(FILES "${APP_OUTPUT_CONFIG_DIR}/io.github.luankaikecode.flashdraws.desktop"
+        DESTINATION share/applications
+        PERMISSIONS
+            OWNER_READ OWNER_WRITE
+            GROUP_READ WORLD_READ
+            WORLD_READ WORLD_EXECUTE
+    )
 
     # RPM (FEDORA) CONFIGURATION
     set(CPACK_DEBIAN_PACKAGE_DESCRIPTION "Um aplicativo para facilitar a prática de desenho gestual")

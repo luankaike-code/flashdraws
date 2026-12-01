@@ -3,13 +3,13 @@
     <id>io.github.luankaikecode.flashdraws</id>
     <metadata_license>CC0-1.0</metadata_license>
     <project_license>GPL-3.0-or-later</project_license>
-    <name>FlashDraws</name>
+    <name>@CPACK_PACKAGE_NAME@</name>
     <summary>Ferramenta para desenhos gestuais</summary>
-    <url type="homepage">https://github.com/luankaike-code/flashdraws</url>
+    <url type="homepage">@CPACK_PACKAGE_HOMEPAGE_URL@</url>
 
     <description>
         <p>
-            FlashDraws é uma ferramenta feita para facilitar a prática do desenho gestual
+            @CPACK_PACKAGE_NAME@ é uma ferramenta feita para facilitar a prática do desenho gestual
         </p>
         <ul>
             <li>Escolha aleatória de referências dentro de uma pasta local</li>
@@ -22,19 +22,19 @@
     <screenshots>
         <screenshot type="default">
             <caption>Tela principal</caption>
-            <image>https://github.com/luankaike-code/flashdraws/blob/main/assets/screenshot_home.png?raw=true</image>
+            <image>@CPACK_PACKAGE_HOMEPAGE_URL@/blob/main/assets/screenshot_home.png?raw=true</image>
         </screenshot>
         <screenshot>
             <caption>Tela de sessão não iniciada</caption>
-            <image>https://github.com/luankaike-code/flashdraws/blob/main/assets/screenshot_session_no_started.png?raw=true</image>
+            <image>@CPACK_PACKAGE_HOMEPAGE_URL@/blob/main/assets/screenshot_session_no_started.png?raw=true</image>
         </screenshot>
         <screenshot>
             <caption>Tela de sessão iniciada</caption>
-            <image>https://github.com/luankaike-code/flashdraws/blob/main/assets/screenshot_session_started.png?raw=true</image>
+            <image>@CPACK_PACKAGE_HOMEPAGE_URL@/blob/main/assets/screenshot_session_started.png?raw=true</image>
         </screenshot>
     </screenshots>
 
     <releases>
-        <release version="0.2.1" date="2026-11-25"/>
+        <release version="@PROJECT_VERSION@" date="@APP_RELEASE_DATE@"/>
     </releases>
 </component>
