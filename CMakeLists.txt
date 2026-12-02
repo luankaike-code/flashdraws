@@ -197,7 +197,7 @@ if(WIN32)
 
     configure_file(
         "${CMAKE_CURRENT_SOURCE_DIR}/config/flashdraws.iss.in"
-        "${CMAKE_CURRENT_BINARY_DIR}/flashdraws.iss"
+        "${APP_OUTPUT_CONFIG_DIR}/flashdraws.iss"
         @ONLY
     )
 
